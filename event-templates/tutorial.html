@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Customization Tutorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{ --bg:#0b0f1a; --card:#0f1526; --stroke:#1d2336; --txt:#eaf2ff; --muted:#9bb0cf; }
+    *{ box-sizing: border-box }
+    body{ margin:0; font-family:Inter, system-ui; background:var(--bg); color:var(--txt); }
+    .wrap{ max-width:1000px; margin: 24px auto; padding: 0 20px 40px; }
+    header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+    h1{ font-size:28px; margin:0 0 6px; }
+    .card{ background:var(--card); border:1px solid var(--stroke); border-radius:14px; padding:16px; margin:10px 0; }
+    code, pre{ background:#0f1a2e; border:1px solid #1d2946; color:#cfe3ff; padding:10px; border-radius:10px; display:block; overflow:auto }
+    ul{ margin: 8px 0 0 18px }
+    a{ color:#9fd1ff; text-decoration:none }
+    .grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap:14px }
+    @media(max-width:900px){ .grid{ grid-template-columns: 1fr } }
+  </style>
+  <meta name="description" content="How to customize the event invitation templates"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300dbde'/%3E%3Cstop offset='100%25' stop-color='%23fc00ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='56' height='56' rx='14' ry='14' fill='url(%23g)'/%3E%3C/svg%3E"/>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Customization Tutorial</h1>
+      <a href="./index.html">Back to Gallery</a>
+    </header>
+
+    <div class="card">
+      <h2>Folder Structure</h2>
+      <p>Each template is in its own folder, containing:</p>
+      <ul>
+        <li><code>index.html</code> — markup and inline SVG logo</li>
+        <li><code>styles.css</code> — responsive styling and backgrounds</li>
+        <li><code>script.js</code> — countdown, calendar, and interactions</li>
+        <li><code>favicon.svg</code> — SVG favicon</li>
+      </ul>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Change Event Date/Time</h3>
+        <p>Edit the date via the <code>data-event-date</code> attribute on <code>&lt;body&gt;</code> in <code>index.html</code>, or use JS.</p>
+        <pre>&lt;body data-event-date="2026-06-12T18:00:00"&gt;</pre>
+        <p>Programmatically:</p>
+        <pre>resetCountdown('2026-06-12T18:00:00')</pre>
+      </div>
+      <div class="card">
+        <h3>Reset the Counter</h3>
+        <p>Call the exposed helper with a new ISO date:</p>
+        <pre>resetCountdown('2025-12-31T23:59:59')</pre>
+      </div>
+
+      <div class="card">
+        <h3>Change Colors / Theme</h3>
+        <p>Update CSS variables on <code>&lt;body&gt;</code>:</p>
+        <pre>style="--c1:#00dbde; --c2:#fc00ff; --bg:#0b0f1a"</pre>
+        <p>Or programmatically:</p>
+        <pre>updateTheme({ "--c1": "#ff7a18", "--c2": "#af002d", "--bg": "#0c0c0c" })</pre>
+      </div>
+      <div class="card">
+        <h3>Swap Background Variant</h3>
+        <p>Change the <code>variant-X</code> class on <code>&lt;body&gt;</code> to switch animations/patterns. Variants available: 1–10.</p>
+        <pre>&lt;body class="variant-4"&gt; ...</pre>
+      </div>
+
+      <div class="card">
+        <h3>Change the Logo</h3>
+        <p>The logo is an inline <code>&lt;svg&gt;</code> in <code>index.html</code>. Replace the letters (center text) or paste your own SVG. To use an image-based logo, swap the SVG with an <code>&lt;img src="logo.svg" alt="..." /&gt;</code> and place the file in the same folder.</p>
+      </div>
+      <div class="card">
+        <h3>Edit Favicon</h3>
+        <p>Open <code>favicon.svg</code> and update gradient colors. Or replace the file while keeping the same name.</p>
+      </div>
+
+      <div class="card">
+        <h3>Text, Titles, and Icons</h3>
+        <ul>
+          <li>Change the <code>&lt;h1 class="title"&gt;</code> and <code>.subtitle</code> in <code>index.html</code>.</li>
+          <li>Replace icons by updating <code>&lt;i class="ri-..."&gt;</code> using Remix Icon names.</li>
+          <li>Adjust agenda items in the <code>.timeline</code> list.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Online Join Details</h3>
+        <p>Update the platform and the <code>#joinLink</code> URL in <code>index.html</code>.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Background Animations</h3>
+      <p>Backgrounds are CSS-only (no external libraries). Variants include animated conic gradients, floating radial glows, and geometric patterns. Tune timing by editing <code>@keyframes</code> durations and easing in <code>styles.css</code>.</p>
+    </div>
+
+    <div class="card">
+      <h3>Troubleshooting</h3>
+      <ul>
+        <li>If countdown shows <code>NaN</code>, ensure your date is a valid ISO string.</li>
+        <li>If fonts do not load, check the Google Fonts link in <code>&lt;head&gt;</code>.</li>
+        <li>For darker/lighter themes, adjust <code>--bg</code>, <code>--txt</code>, and <code>--muted</code>.</li>
+      </ul>
+    </div>
+
+  </div>
+</body>
+</html>
