@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#6A00F4" />
+  <title>Product Launch Gala</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Product Launch Gala invitation page" />
+</head>
+<body class="variant-3" style="--c1:#6A00F4;--c2:#FF4D6D;--bg:#0F1226;--txt:#EAF2FF;--muted:#B8C1D9;--card:rgba(255,255,255,0.06);--cardStroke:rgba(255,255,255,0.12)" data-event-date="2025-09-05T04:50:15">
+  <div class="bg" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="brand"><svg class="logo" width="42" height="42" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Product Launch Gala logo">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#6A00F4"/>
+          <stop offset="100%" stop-color="#FF4D6D"/>
+        </linearGradient>
+        <filter id="s" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#FF4D6D" flood-opacity="0.4"/>
+        </filter>
+      </defs>
+      <rect x="4" y="4" rx="14" ry="14" width="56" height="56" fill="url(#g)" filter="url(#s)"/>
+      <text x="32" y="39" text-anchor="middle" font-size="22" font-weight="800" font-family="Manrope" fill="#0b0f1a">PL</text>
+    </svg><span class="brand-name">Product Launch Gala</span></div>
+    <nav class="actions">
+      <a class="btn ghost" href="#details"><i class="ri-information-line"></i><span>Details</span></a>
+      <button class="btn glow" id="rsvpBtn"><i class="ri-ticket-2-line"></i><span>RSVP</span></button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="kicker">✨ You're Invited</div>
+      <h1 class="title">Product Launch Gala</h1>
+      <p class="subtitle">A modern, elegant gathering you won't forget. Join us for an unforgettable experience.</p>
+      <div class="meta">
+        <div class="pill"><i class="ri-calendar-event-line"></i><span class="date-label">Date</span> <strong id="dateText"></strong></div>
+        <div class="pill"><i class="ri-time-line"></i><span class="time-label">Starts</span> <strong id="timeText"></strong></div>
+      </div>
+      <div class="cta">
+        <a id="addToCal" class="btn primary" target="_blank" rel="noopener"><i class="ri-calendar-2-line"></i><span>Add to Calendar</span></a>
+        <a href="#join" class="btn secondary"><i class="ri-live-line"></i><span>Join Online</span></a>
+      </div>
+    </section>
+
+    <section class="countdown" aria-label="Countdown timer">
+      <div class="timebox"><span id="days">00</span><label>Days</label></div>
+      <div class="timebox"><span id="hours">00</span><label>Hours</label></div>
+      <div class="timebox"><span id="minutes">00</span><label>Minutes</label></div>
+      <div class="timebox"><span id="seconds">00</span><label>Seconds</label></div>
+    </section>
+
+    <section id="details" class="details">
+      <article class="card">
+        <h2><i class="ri-map-pin-line"></i> Venue</h2>
+        <p><strong>Neon Hall</strong><br/> 88 Aurora Ave, Skyline City, SC 10088</p>
+        <p class="inline"><a class="link" href="https://www.google.com/maps/search/?api=1&query=88+Aurora+Ave+Skyline+City" target="_blank" rel="noopener"><i class="ri-external-link-line"></i> Open in Maps</a></p>
+      </article>
+      <article id="join" class="card">
+        <h2><i class="ri-live-line"></i> Online</h2>
+        <p>Join via <strong>Zoom</strong>. Link will open 10 minutes before the event.</p>
+        <p class="inline"><a id="joinLink" class="btn ghost" href="https://zoom.us/j/123456789" target="_blank" rel="noopener"><i class="ri-video-chat-line"></i><span>Join Meeting</span></a></p>
+      </article>
+      <article class="card">
+        <h2><i class="ri-information-line"></i> About</h2>
+        <p id="aboutText">Explore insights, connect with leaders, and experience cutting-edge demos tailored for product launch gala.</p>
+        <ul class="bullets">
+          <li><i class="ri-sparkling-2-line"></i> Curated sessions and live Q&A</li>
+          <li><i class="ri-team-line"></i> Premium networking lounge</li>
+          <li><i class="ri-customer-service-2-line"></i> Dedicated support desk</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="agenda">
+      <h2><i class="ri-timeline-view"></i> Agenda</h2>
+      <ol class="timeline">
+        <li><span>00:00</span> Doors open & registration</li>
+        <li><span>00:30</span> Keynote & welcome</li>
+        <li><span>01:15</span> Breakout sessions</li>
+        <li><span>02:45</span> Networking & lounge</li>
+        <li><span>03:30</span> Closing remarks</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="share">
+      <a class="icon" id="shareBtn" title="Share"><i class="ri-share-line"></i></a>
+      <a class="icon" href="#" title="Twitter"><i class="ri-twitter-x-line"></i></a>
+      <a class="icon" href="#" title="Instagram"><i class="ri-instagram-line"></i></a>
+      <a class="icon" href="#" title="LinkedIn"><i class="ri-linkedin-line"></i></a>
+    </div>
+    <small>© <span id="year"></span> Product Launch Gala. All rights reserved.</small>
+  </footer>
+
+  <script defer src="script.js"></script>
+</body>
+</html>
